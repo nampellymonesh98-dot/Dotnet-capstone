@@ -12,20 +12,20 @@ steps:
   inputs:
     azureSubscription: 'Santhosh23-SC'
     command: restore
-    projects: Equinox.sln
+    projects: '**/*.sln'
 
 - task: DotNetCoreCLI@2
   displayName: Build
   inputs:
     azureSubscription: 'Santhosh23-SC'
-    projects: Equninox.sln
+    projects: '**/*.sln'
     arguments: '--configuration $(BuildConfiguration)'
 
 - task: DotNetCoreCLI@2
   displayName: Test
   inputs:
     command: test
-    projects: Equinox.sln
+    projects: '**/*.sln'
     arguments: '--configuration $(BuildConfiguration)'
 
 - task: DotNetCoreCLI@2
